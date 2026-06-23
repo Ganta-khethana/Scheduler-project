@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CPU Scheduling Simulator</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1> Process Lifecycle Analyzer & Scheduler Simulator</h1>
+
+<!-- ================= INPUT SECTION ================= -->
+<div class="input-box">
+    <input type="text" id="pid" placeholder="Process ID (P1)">
+    <input type="number" id="arrival" placeholder="Arrival Time">
+    <input type="number" id="burst" placeholder="Burst Time">
+    <button onclick="addProcess()">Add Process</button>
+</div>
+
+<!-- ================= PROCESS TABLE ================= -->
+<h2>📋 Process List</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>PID</th>
+            <th>Arrival Time</th>
+            <th>Burst Time</th>
+        </tr>
+    </thead>
+    <tbody id="processTable"></tbody>
+</table>
+
+<!-- ================= BUTTONS ================= -->
+<div class="buttons">
+    <button onclick="runFCFS()">FCFS</button>
+    <button onclick="runSJF()">SJF</button>
+    <button onclick="runRR()">Round Robin</button>
+    <button onclick="compareAll()">Compare All ⭐</button>
+    <button onclick="location.reload()">Reset</button>
+</div>
+
+<!-- ================= GANTT CHART ================= -->
+<h2>📊 Gantt Chart</h2>
+<div id="gantt"></div>
+
+<!-- ================= RESULTS ================= -->
+<h2>📈 Results</h2>
+<div id="results"></div>
+
+<!-- ================= GRAPH ================= -->
+<h2>📉 Performance Graph</h2>
+<canvas id="chart" width="500" height="250"></canvas>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>
